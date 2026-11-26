@@ -74,6 +74,9 @@ class PadListDataCollate(InvertibleTransform):
         Args:
             batch: batch of data to pad-collate
         """
+        # a list of arrays is padded as a list of 1-tuples, then unwrapped after collation
+        if isinstance(batch[0], (torch.Tensor, np.ndarray)):
+            return self([(elem,) for elem in batch])[0]
         # data is either list of dicts or list of lists
         is_list_of_dicts = isinstance(batch[0], dict)
         # loop over items inside of each element in a batch
